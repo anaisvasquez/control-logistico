@@ -225,7 +225,12 @@ def llamar_ia(prompt: str, proveedor: str) -> str:
         json={"contents": [{"parts": [{"text": prompt}]}]},
         timeout=30,
     )
-    r.raise_for_status()
+    if not r.ok:
+        try:
+            detalle = r.json().get("error", {}).get("message", "")
+        except ValueError:
+            detalle = ""
+        raise RuntimeError(f"Gemini respondió {r.status_code}: {detalle[:200]}")
     return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
@@ -380,7 +385,7 @@ with tab_ia:
                     else:
                         st.session_state["respuesta_ia"] = (respuesta_sin_ia(modo, filtrado, pregunta), "básico")
                 except Exception as e:  # noqa: BLE001
-                    st.error(f"No se pudo usar la IA ({type(e).__name__}). Mostrando modo básico.")
+                    st.error(f"No se pudo usar la IA ({type(e).__name__}: {str(e)[:250]}). Mostrando modo básico.")
                     st.session_state["respuesta_ia"] = (respuesta_sin_ia(modo, filtrado, pregunta), "básico")
 
     if "respuesta_ia" in st.session_state:
