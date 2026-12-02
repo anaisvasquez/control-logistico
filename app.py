@@ -12,6 +12,7 @@ Estructura del archivo
 """
 import base64
 import os
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -218,20 +219,28 @@ def llamar_ia(prompt: str, proveedor: str) -> str:
         )
         return r.content[0].text
     # Gemini (REST, sin SDK adicional)
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
-    r = requests.post(
-        url,
-        headers={"x-goog-api-key": obtener_secreto("GEMINI_API_KEY")},
-        json={"contents": [{"parts": [{"text": prompt}]}]},
-        timeout=30,
-    )
-    if not r.ok:
-        try:
-            detalle = r.json().get("error", {}).get("message", "")
-        except ValueError:
-            detalle = ""
-        raise RuntimeError(f"Gemini respondió {r.status_code}: {detalle[:200]}")
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    # Si un modelo está saturado (503/429), se reintenta y se prueba el siguiente.
+    ultimo_error = ""
+    for modelo in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+        for intento in range(2):
+            r = requests.post(
+                url,
+                headers={"x-goog-api-key": obtener_secreto("GEMINI_API_KEY")},
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=30,
+            )
+            if r.ok:
+                return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            try:
+                detalle = r.json().get("error", {}).get("message", "")
+            except ValueError:
+                detalle = ""
+            ultimo_error = f"Gemini ({modelo}) respondió {r.status_code}: {detalle[:150]}"
+            if r.status_code not in (429, 500, 503):
+                raise RuntimeError(ultimo_error)  # clave inválida, modelo inexistente, etc.
+            time.sleep(2)
+    raise RuntimeError(ultimo_error)
 
 
 def respuesta_sin_ia(modo: str, d: pd.DataFrame, pregunta: str = "") -> str:
