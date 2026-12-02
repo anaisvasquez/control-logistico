@@ -1,0 +1,92 @@
+id_despacho,transportista,origen,destino,region,producto,peso_kg,fecha_despacho,fecha_comprometida,fecha_entrega,costo_clp,motivo_atraso
+D-001,RapidoSur,Bodega Santiago,Santiago,RM,Muebles,598.4,2026-10-02,2026-10-03,2026-10-03,111518,
+D-002,RapidoSur,Bodega Santiago,Antofagasta,Antofagasta,Muebles,349.1,2026-09-04,2026-09-09,2026-09-10,160300,Falta de stock
+D-003,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,526.9,2026-11-09,2026-11-14,2026-11-14,217523,
+D-004,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,349.6,2026-10-06,2026-10-11,2026-10-14,138725,Tráfico
+D-005,LogiCentro,Bodega Santiago,Concepción,Biobío,Repuestos,490.9,2026-09-06,2026-09-09,2026-09-09,137024,
+D-006,RapidoSur,Bodega Santiago,Antofagasta,Antofagasta,Electrónica,248.7,2026-11-20,2026-11-25,2026-11-25,113646,
+D-007,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Repuestos,197.8,2026-10-08,2026-10-13,2026-10-13,101903,
+D-008,rapidosur ,Bodega Santiago,Temuco,Araucanía,Electrónica,515.8,2026-10-17,2026-10-21,2026-10-24,158673,Clima
+D-009,TransAndes,Bodega Santiago,Antofagasta,Antofagasta,Muebles,588.7,2026-09-21,2026-09-26,2026-09-26,258708,
+D-010,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,272.9,2026-09-08,2026-09-13,2026-09-14,115562,Falla del vehículo
+D-011,TransAndes,Bodega Santiago,Antofagasta,Antofagasta,Repuestos,703.6,2026-10-11,2026-10-16,2026-10-20,306881,Dirección incorrecta
+D-012,TransAndes,Bodega Santiago,Concepción,Biobío,Muebles,128.9,2026-11-11,2026-11-14,2026-11-14,34304,
+D-013,ExpressNorte,Bodega Santiago,Concepción,Biobío,Electrónica,191.1,2026-09-18,2026-09-21,2026-09-20,59957,
+D-014,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Repuestos,144.8,2026-10-25,2026-10-30,2026-10-30,63753,
+D-015,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Alimentos secos,691.4,2026-09-02,2026-09-07,2026-09-06,284812,
+D-016,LogiCentro,Bodega Santiago,Santiago,RM,Alimentos secos,,2026-09-21,2026-09-22,2026-09-22,40944,
+D-017,TransAndes,Bodega Santiago,Antofagasta,Antofagasta,Ropa,731.8,2026-11-20,2026-11-25,2026-11-27,288905,Clima
+D-018,RapidoSur,Bodega Santiago,Antofagasta,Antofagasta,Ropa,272.8,2026-09-03,2026-09-08,2026-09-10,116363,Falla del vehículo
+D-019,RapidoSur,Bodega Santiago,Santiago,RM,Repuestos,590.9,2026-09-09,2026-09-10,2026-09-10,98401,
+D-020,TransAndes,Bodega Santiago,Concepción,Biobío,Ropa,431.6,2026-11-17,2026-11-20,2026-11-20,117447,
+D-021,LogiCentro,Bodega Santiago,Temuco,Araucanía,Ropa,796.2,2026-11-23,2026-11-27,2026-12-02,218914,Dirección incorrecta
+D-022,RapidoSur,Bodega Santiago,Concepción,Biobío,Electrónica,36.4,2026-11-10,2026-11-13,2026-11-13,9983,
+D-023,TransAndes,Bodega Santiago,Santiago,RM,Ropa,726.2,2026-10-13,2026-10-14,2026-10-16,121620,Falla del vehículo
+D-024,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Repuestos,749.7,2026-11-13,2026-11-18,2026-11-18,322119,
+D-025,TransAndes,Bodega Santiago,Santiago,RM,Electrónica,95.6,2026-10-26,2026-10-27,2026-10-27,16614,
+D-026,RapidoSur,Bodega Santiago,Santiago,RM,Muebles,334.0,2026-10-14,2026-10-15,2026-10-14,56411,
+D-027,ExpressNorte,Bodega Santiago,Valparaíso,Valparaíso,Muebles,349.1,2026-10-06,2026-10-08,2026-10-08,80821,
+D-028,RapidoSur,Bodega Santiago,Santiago,RM,Ropa,528.7,2026-11-09,2026-11-10,2026-11-10,103281,
+D-029,TransAndes,Bodega Santiago,Temuco,Araucanía,Electrónica,398.8,2026-09-28,2026-10-02,2026-10-02,117196,
+D-030,ExpressNorte,Bodega Santiago,Concepción,Biobío,Muebles,742.7,2026-10-29,2026-11-01,2026-11-01,268044,
+D-031,ExpressNorte,Bodega Santiago,Valparaíso,Valparaíso,Alimentos secos,168.1,2026-09-28,2026-09-30,2026-09-30,42888,
+D-032,RapidoSur,Bodega Santiago,Santiago,RM,Muebles,475.7,2026-11-04,2026-11-05,2026-11-05,78037,
+D-033,RapidoSur,Bodega Santiago,Valparaíso,Valparaíso,Muebles,73.4,2026-09-09,2026-09-11,2026-09-11,14920,
+D-034,TRANSANDES,Bodega Santiago,Antofagasta,Antofagasta,Alimentos secos,483.7,2026-11-19,2026-11-24,2026-11-27,184311,Falla del vehículo
+D-035,TransAndes,Bodega Santiago,Concepción,Biobío,Electrónica,328.7,2026-11-25,2026-11-28,2026-11-28,96363,
+D-036,RapidoSur,Bodega Santiago,Temuco,Araucanía,Alimentos secos,504.5,2026-11-12,2026-11-16,2026-11-15,166445,
+D-037,TransAndes,Bodega Santiago,Concepción,Biobío,Alimentos secos,707.1,2026-10-02,2026-10-05,2026-10-05,203660,
+D-038,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Alimentos secos,657.3,2026-10-09,2026-10-14,2026-10-13,339364,
+D-039,RapidoSur,Bodega Santiago,Santiago,RM,Ropa,599.1,2026-09-20,2026-09-21,2026-09-21,112531,
+D-040,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Alimentos secos,401.1,2026-09-07,2026-09-12,2026-09-16,139431,Falla del vehículo
+D-041,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,784.2,2026-09-21,2026-09-26,2026-09-26,333874,
+D-042,RapidoSur,Bodega Santiago,Santiago,RM,Ropa,757.1,2026-09-20,2026-09-21,2026-09-21,138526,
+D-043,ExpressNorte,Bodega Santiago,Valparaíso,Valparaíso,Alimentos secos,52.6,2026-10-17,2026-10-19,2026-10-19,14267,
+D-044,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Muebles,214.6,2026-09-14,2026-09-19,2026-09-19,99654,
+D-045,TransAndes,Bodega Santiago,Valparaíso,Valparaíso,Alimentos secos,694.4,2026-09-23,2026-09-25,2026-09-24,143996,
+D-046,ExpressNorte,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,694.0,2026-10-02,2026-10-07,2026-10-07,353061,
+D-047,ExpressNorte,Bodega Santiago,Valparaíso,Valparaíso,Ropa,175.7,2026-10-29,2026-10-31,2026-10-31,47753,
+D-048,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Alimentos secos,170.6,2026-10-13,2026-10-18,2026-10-17,86364,
+D-049,ExpressNorte,Bodega Santiago,Puerto Montt,Los Lagos,Alimentos secos,785.3,2026-11-08,2026-11-13,2026-11-12,466173,
+D-050,TransAndes,Bodega Santiago,Antofagasta,Antofagasta,Alimentos secos,770.8,2026-10-04,2026-10-09,2026-10-13,326443,Falla del vehículo
+D-051,ExpressNorte,Bodega Santiago,Antofagasta,Antofagasta,Repuestos,787.7,2026-09-15,2026-09-20,2026-09-20,387638,
+D-052,RapidoSur,Bodega Santiago,Antofagasta,Antofagasta,Ropa,741.9,2026-11-08,2026-11-13,2026-11-13,349682,
+D-053,LogiCentro,Bodega Santiago,Temuco,Araucanía,Electrónica,74.6,2026-11-25,2026-11-29,2026-11-29,22918,
+D-054,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Ropa,261.2,2026-10-23,2026-10-28,2026-11-03,100996,Falla del vehículo
+D-055,ExpressNorte,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,753.5,2026-09-23,2026-09-28,2026-09-28,419919,
+D-056,LogiCentro,Bodega Santiago,Concepción,Biobío,Ropa,183.9,2026-11-14,2026-11-17,2026-11-17,46348,
+D-057,ExpressNorte,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,152.4,2026-09-11,2026-09-16,2026-09-16,86131,
+D-058,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Muebles,262.1,2026-09-26,2026-10-01,2026-10-02,124186,Clima
+D-059,RapidoSur,Bodega Santiago,Temuco,Araucanía,Repuestos,343.3,2026-11-20,2026-11-24,2026-11-24,117366,
+D-060,TransAndes,Bodega Santiago,Valparaíso,Valparaíso,Repuestos,531.7,2026-09-01,2026-09-03,2026-09-03,113392,
+D-061,TransAndes,Bodega Santiago,Valparaíso,Valparaíso,Electrónica,,2026-11-06,2026-11-08,2026-11-08,138844,
+D-062,ExpressNorte,Bodega Santiago,Valparaíso,Valparaíso,Repuestos,645.1,2026-11-25,2026-11-27,2026-11-27,157246,
+D-063,ExpressNorte,Bodega Santiago,Antofagasta,Antofagasta,Ropa,367.8,2026-09-21,2026-09-26,2026-09-26,181169,
+D-064,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Alimentos secos,398.0,2026-10-01,2026-10-06,2026-10-07,144151,Falla del vehículo
+D-065,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Electrónica,82.9,2026-09-20,2026-09-25,2026-10-01,33018,Clima
+D-066,ExpressNorte,Bodega Santiago,Temuco,Araucanía,Muebles,278.1,2026-10-30,2026-11-03,2026-11-03,110147,
+D-067,RapidoSur,Bodega Santiago,Antofagasta,Antofagasta,Repuestos,316.7,2026-09-01,2026-09-06,2026-09-06,139379,
+D-068,TransAndes,Bodega Santiago,Temuco,Araucanía,Repuestos,191.1,2026-10-26,2026-10-30,2026-10-30,62229,
+D-069,TransAndes,Bodega Santiago,Temuco,Araucanía,Electrónica,737.2,2026-11-19,2026-11-23,2026-11-23,236485,
+D-070,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Repuestos,354.3,2026-10-30,2026-11-04,2026-11-04,164191,
+D-071,LogiCentro,Bodega Santiago,Concepción,Biobío,Repuestos,613.8,2026-10-19,2026-10-22,2026-10-26,167002,Falla del vehículo
+D-072,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,440.7,2026-10-15,2026-10-20,2026-10-19,230882,
+D-073,RapidoSur,Bodega Santiago,Valparaíso,Valparaíso,Electrónica,175.5,2026-09-03,2026-09-05,2026-09-05,38405,
+D-074,TransAndes,Bodega Santiago,Temuco,Araucanía,Electrónica,565.6,2026-10-18,2026-10-22,2026-10-23,194723,Clima
+D-075,RapidoSur,Bodega Santiago,Concepción,Biobío,Ropa,469.1,2026-10-19,2026-10-22,2026-10-22,128795,
+D-076,RapidoSur,Bodega Santiago,Puerto Montt,Los Lagos,Electrónica,622.5,2026-11-16,2026-11-21,2026-11-21,302740,
+D-077,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Repuestos,354.1,2026-10-18,2026-10-23,2026-10-29,122241,Falla del vehículo
+D-078,ExpressNorte,Bodega Santiago,Santiago,RM,Repuestos,358.1,2026-10-17,2026-10-18,2026-10-18,77200,
+D-079,TransAndes,Bodega Santiago,Puerto Montt,Los Lagos,Muebles,427.0,2026-11-23,2026-11-28,2026-12-02,182087,Dirección incorrecta
+D-080,LogiCentro,Bodega Santiago,Concepción,Biobío,Muebles,684.3,2026-09-12,2026-09-15,2026-09-19,183237,Clima
+D-081,ExpressNorte,Bodega Santiago,Concepción,Biobío,Alimentos secos,42.4,2026-10-12,2026-10-15,2026-10-16,15499,Falla del vehículo
+D-082,LogiCentro,Bodega Santiago,Antofagasta,Antofagasta,Ropa,566.9,2026-10-06,2026-10-11,2026-10-11,203441,
+D-083,ExpressNorte,Bodega Santiago,Temuco,Araucanía,Electrónica,453.0,2026-10-01,2026-10-05,2026-10-05,181997,
+D-084,RapidoSur,Bodega Santiago,Concepción,Biobío,Muebles,192.8,2026-10-02,2026-10-05,2026-10-05,57530,
+D-085,LogiCentro,Bodega Santiago,Temuco,Araucanía,Alimentos secos,797.4,2026-11-10,2026-11-14,2026-11-20,226357,Dirección incorrecta
+D-086,TransAndes,Bodega Santiago,Santiago,RM,Repuestos,582.6,2026-10-11,2026-10-12,2026-10-14,89027,Clima
+D-087,LogiCentro,Bodega Santiago,Puerto Montt,Los Lagos,Alimentos secos,479.9,2026-11-07,2026-11-12,2026-11-12,208824,
+D-088,TransAndes,Bodega Santiago,Concepción,Biobío,Electrónica,160.0,2026-09-02,2026-09-05,2026-09-04,39273,
+D-089,LogiCentro,Bodega Santiago,Puerto Montt,Los Lagos,Muebles,756.4,2026-11-21,2026-11-26,2026-11-26,331616,
+D-090,LogiCentro,Bodega Santiago,Temuco,Araucanía,Repuestos,393.4,2026-10-14,2026-10-18,2026-10-19,127360,Falla del vehículo
+D-021,LogiCentro,Bodega Santiago,Temuco,Araucanía,Ropa,796.2,2026-11-23,2026-11-27,2026-12-02,218914,Dirección incorrecta
