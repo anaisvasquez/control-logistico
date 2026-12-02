@@ -3,12 +3,51 @@
 Proyecto final C&P 3 intensivo. Datos FICTICIOS (ver generar_datos.py).
 Ejecutar:  streamlit run app.py
 """
+import base64
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Control logístico", page_icon="🚚", layout="wide")
+BASE = Path(__file__).parent
+ASSETS = BASE / "assets"
+
+# Paleta de la marca Avenix
+MARINO, AZUL, TEAL = "#1f3e6d", "#2b70ab", "#1d6f80"
+
+st.set_page_config(
+    page_title="Avenix Logística",
+    page_icon=str(ASSETS / "logo-avenix-isotipo.svg"),
+    layout="wide",
+)
+st.logo(str(ASSETS / "logo-avenix.svg"), icon_image=str(ASSETS / "logo-avenix-isotipo.svg"))
+
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    html, body, [class*="css"], .stMarkdown, .stButton button { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3 { color: #1f3e6d; font-weight: 800; letter-spacing: -0.01em; }
+    /* Tarjetas de indicadores */
+    [data-testid="stMetric"] {
+        background: #ffffff; border: 1px solid #e3e9f2; border-radius: 16px;
+        padding: 14px 18px; box-shadow: 0 4px 16px rgba(20, 35, 63, 0.05);
+    }
+    [data-testid="stMetricLabel"] p { color: #4a566e; font-weight: 600; }
+    [data-testid="stMetricValue"] { color: #1f3e6d; font-weight: 800; }
+    /* Botón principal */
+    .stButton button { background: #1f3e6d; color: #fff; border: 0; border-radius: 12px; font-weight: 700; padding: .6rem 1.2rem; }
+    .stButton button:hover { background: #2b70ab; color: #fff; }
+    [data-testid="stSidebar"] { border-right: 1px solid #e3e9f2; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+def logo_base64(nombre: str) -> str:
+    """Devuelve el logo en base64 para poder incrustarlo en el HTML."""
+    return base64.b64encode((ASSETS / nombre).read_bytes()).decode()
 
 
 # ---------------------------------------------------------------- 1. DATOS
@@ -58,8 +97,21 @@ if isinstance(rango, tuple) and len(rango) == 2:
 filtrado = filtrado.assign(atrasado=filtrado["dias_atraso"] > tolerancia)
 
 # --------------------------------------------------------------- 3. PÁGINA
-st.title("🚚 Control logístico")
-st.caption("¿Qué despachos llegan atrasados y por qué? · Datos ficticios con fines educativos")
+st.markdown(
+    f"""
+    <div style="background: linear-gradient(120deg, {MARINO} 0%, {AZUL} 60%, {TEAL} 100%);
+                border-radius: 20px; padding: 28px 32px; margin-bottom: 18px;
+                display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+        <div>
+            <div style="color:#7fd3e2; font-weight:700; letter-spacing:.08em; font-size:.8rem;">AVENIX · LOGÍSTICA</div>
+            <div style="color:#fff; font-weight:800; font-size:2rem; line-height:1.15; margin:4px 0;">Control de despachos</div>
+            <div style="color:#e3edf7; font-size:.95rem;">¿Qué despachos llegan atrasados y por qué? · Datos ficticios con fines educativos</div>
+        </div>
+        <img src="data:image/svg+xml;base64,{logo_base64('logo-avenix-blanco.svg')}" style="height:64px;">
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 if filtrado.empty:
     st.warning("No hay despachos con estos filtros. Prueba ampliando la selección.")
@@ -82,17 +134,17 @@ with izq:
     cump = (
         filtrado.groupby("transportista")["atrasado"].apply(lambda s: 100 * (1 - s.mean())).round(1)
     )
-    st.bar_chart(cump)
+    st.bar_chart(cump, color=AZUL)
 with der:
     st.subheader("Motivos de atraso")
     motivos = filtrado.loc[filtrado["atrasado"] & (filtrado["motivo_atraso"] != ""), "motivo_atraso"]
     if motivos.empty:
         st.info("No hay atrasos con estos filtros.")
     else:
-        st.bar_chart(motivos.value_counts())
+        st.bar_chart(motivos.value_counts(), color=MARINO)
 
 st.subheader("Costo promedio por destino (CLP)")
-st.bar_chart(filtrado.groupby("destino")["costo_clp"].mean().round(0))
+st.bar_chart(filtrado.groupby("destino")["costo_clp"].mean().round(0), color=TEAL)
 
 with st.expander("Ver detalle de despachos atrasados"):
     cols = ["id_despacho", "transportista", "destino", "fecha_comprometida", "fecha_entrega",
