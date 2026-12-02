@@ -221,15 +221,19 @@ def llamar_ia(prompt: str, proveedor: str) -> str:
     # Gemini (REST, sin SDK adicional)
     # Si un modelo está saturado (503/429), se reintenta y se prueba el siguiente.
     ultimo_error = ""
-    for modelo in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+    for modelo in ("gemini-flash-lite-latest", "gemini-flash-latest"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
         for intento in range(2):
-            r = requests.post(
-                url,
-                headers={"x-goog-api-key": obtener_secreto("GEMINI_API_KEY")},
-                json={"contents": [{"parts": [{"text": prompt}]}]},
-                timeout=30,
-            )
+            try:
+                r = requests.post(
+                    url,
+                    headers={"x-goog-api-key": obtener_secreto("GEMINI_API_KEY")},
+                    json={"contents": [{"parts": [{"text": prompt}]}]},
+                    timeout=20,
+                )
+            except (requests.Timeout, requests.ConnectionError):
+                ultimo_error = f"Gemini ({modelo}) no respondió a tiempo"
+                break  # pasa al siguiente modelo
             if r.ok:
                 return r.json()["candidates"][0]["content"]["parts"][0]["text"]
             try:
