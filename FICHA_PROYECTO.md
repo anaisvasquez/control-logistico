@@ -21,7 +21,12 @@
 ## 3. Uso de IA generativa
 **a) Dentro de la app.** Tres modos (resumen ejecutivo, preguntar a los datos, correo al transportista). Cada prompt define rol, objetivo, contexto, restricciones y formato, y se puede ver en la app antes de enviarlo (están en `PROMPTS`, en `app.py`). A la IA solo se le envían datos agregados, nunca filas individuales. Funciona con Claude o Gemini; sin API key usa un modo básico por reglas.
 
-**b) Para construir el código (vibe coding).** Prompts que escribí, copiados tal cual:
+**Prompts de la app, copiados tal cual** (cada uno tiene ROL, OBJETIVO, CONTEXTO, RESTRICCIONES y FORMATO; `{...}` se rellena con los datos filtrados):
+1. **Resumen ejecutivo:** «ROL: eres analista de logística de una empresa de distribución en Chile. OBJETIVO: explicar a la jefa de operaciones qué está fallando en los despachos y qué hacer. CONTEXTO (datos agregados y ficticios, tolerancia de atraso = {tolerancia} días): {contexto}. RESTRICCIONES: usa solo los datos entregados; no inventes cifras; si la muestra es pequeña, dilo; no menciones personas. FORMATO: en español, máximo 160 palabras, con 3 hallazgos, 2 acciones concretas y 1 advertencia sobre los límites de los datos, todo en viñetas.»
+2. **Preguntar a los datos:** «ROL: eres analista de datos de logística. OBJETIVO: responder la pregunta de la usuaria usando únicamente los datos entregados. CONTEXTO (datos agregados y ficticios, tolerancia de atraso = {tolerancia} días): {contexto}. PREGUNTA: {pregunta}. RESTRICCIONES: si los datos no permiten responder, dilo claramente; cita las cifras que usas; no inventes información. FORMATO: en español, máximo 120 palabras.»
+3. **Correo al transportista:** «ROL: eres coordinador de logística y escribes con tono profesional y cordial. OBJETIVO: redactar un correo al transportista {peor} por sus atrasos recientes. CONTEXTO (datos agregados y ficticios, tolerancia de atraso = {tolerancia} días): {contexto}. RESTRICCIONES: menciona solo cifras de los datos; propone una reunión de revisión; no amenaces; no inventes nombres ni contratos. FORMATO: asunto en una línea y cuerpo de máximo 120 palabras, en español.»
+
+**b) Para construir el código (vibe coding).** Mensajes que escribí a la IA, copiados tal cual:
 1. «se puede hacer algun tipo de proyecto con el de control de rrhh avenix o crear uno de control logistico ??»
 2. «hagamos el de control logistico»
 3. «puede quedar mejor con la tematica de avenix y su logo ?»
