@@ -323,22 +323,28 @@ with tab_resumen:
     izq, der = st.columns(2)
     with izq:
         st.subheader("Cumplimiento por transportista (%)")
-        cump = filtrado.groupby("transportista")["atrasado"].apply(lambda s: 100 * (1 - s.mean())).round(1)
-        st.bar_chart(cump, color=AZUL)
+        cump = (
+            filtrado.groupby("transportista")["atrasado"].apply(lambda s: 100 * (1 - s.mean())).round(1)
+            .rename("cumplimiento (%)")
+        )
+        st.bar_chart(cump, color=AZUL, x_label="Transportista", y_label="Despachos a tiempo (%)")
     with der:
         st.subheader("Motivos de atraso")
         motivos = filtrado.loc[filtrado["atrasado"] & (filtrado["motivo_atraso"] != ""), "motivo_atraso"]
         if motivos.empty:
             st.info("No hay atrasos con estos filtros.")
         else:
-            st.bar_chart(motivos.value_counts(), color=MARINO)
+            st.bar_chart(
+                motivos.value_counts().rename("despachos atrasados"), color=MARINO,
+                x_label="Motivo", y_label="Despachos atrasados",
+            )
 
     st.subheader("Evolución semanal: % de despachos atrasados")
     semanal = (
         filtrado.assign(semana=filtrado["fecha_comprometida"].dt.to_period("W").dt.start_time)
-        .groupby("semana")["atrasado"].mean().mul(100).round(1)
+        .groupby("semana")["atrasado"].mean().mul(100).round(1).rename("% atrasados")
     )
-    st.line_chart(semanal, color=TEAL)
+    st.line_chart(semanal, color=TEAL, x_label="Semana (fecha comprometida)", y_label="Despachos atrasados (%)")
 
 # --------------------------------------------------- Transportistas y rutas
 with tab_detalle:
@@ -350,20 +356,29 @@ with tab_detalle:
             pct_atrasados=("atrasado", lambda s: round(100 * s.mean(), 1)),
             atraso_prom_dias=("dias_atraso", lambda s: round(s[s > 0].mean(), 1) if (s > 0).any() else 0.0),
             costo_prom_clp=("costo_clp", lambda s: int(s.mean())),
-            costo_por_kg=("costo_por_kg", "mean"),
+            costo_por_kg=("costo_por_kg", lambda s: round(s.mean())),
         )
-        .round(0)
         .sort_values("pct_atrasados", ascending=False)
+        .rename(columns={
+            "despachos": "Despachos", "pct_atrasados": "% atrasados", "atraso_prom_dias": "Atraso prom. (días)",
+            "costo_prom_clp": "Costo prom. (CLP)", "costo_por_kg": "Costo por kg (CLP)",
+        })
     )
     st.dataframe(ranking, width="stretch")
 
     izq, der = st.columns(2)
     with izq:
         st.subheader("Costo promedio por destino (CLP)")
-        st.bar_chart(filtrado.groupby("destino")["costo_clp"].mean().round(0), color=TEAL)
+        st.bar_chart(
+            filtrado.groupby("destino")["costo_clp"].mean().round(0).rename("costo promedio (CLP)"),
+            color=TEAL, x_label="Destino", y_label="Costo promedio (CLP)",
+        )
     with der:
         st.subheader("Peso vs. costo")
-        st.scatter_chart(filtrado, x="peso_kg", y="costo_clp", color="transportista")
+        st.scatter_chart(
+            filtrado, x="peso_kg", y="costo_clp", color="transportista",
+            x_label="Peso (kg)", y_label="Costo (CLP)",
+        )
 
     st.subheader("Despachos atrasados")
     cols = ["id_despacho", "transportista", "destino", "fecha_comprometida", "fecha_entrega",
@@ -371,7 +386,7 @@ with tab_detalle:
     detalle = filtrado.loc[filtrado["atrasado"], cols].sort_values("dias_atraso", ascending=False)
     st.dataframe(detalle, width="stretch")
     st.download_button(
-        "Descargar atrasados (CSV)", detalle.to_csv(index=False).encode("utf-8"),
+        "Descargar atrasados (CSV)", detalle.to_csv(index=False).encode("utf-8-sig"),  # utf-8-sig: Excel muestra bien las tildes
         file_name="despachos_atrasados.csv", mime="text/csv",
     )
 
