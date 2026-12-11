@@ -1,6 +1,6 @@
 # Ficha del proyecto: Avenix Logística, control de despachos
 
-**Integrante(s):** _[tu nombre / pareja]_ · C&P 3 intensivo · Proyecto final
+**Integrante(s):** Anaís Vásquez · C&P 3 intensivo · Proyecto final
 **App:** https://control-lo-nhp4kxvegzxprhrypexezn.streamlit.app/
 **Código:** https://github.com/anaisvasquezdiaz-del/control-logistico
 
@@ -27,7 +27,12 @@
 3. «puede quedar mejor con la tematica de avenix y su logo ?»
 4. «mejoralo con las cosas que pide el proyecto final y el analisis de ia»
 
-**Lo que corregí o decidí a mano:** _[completa con lo tuyo, por ejemplo: qué cambiaste en los filtros o colores, el problema de las dos cuentas de GitHub, qué probaste en la demo]_.
+**Lo que corregí o decidí a mano:**
+- Elegí el problema (control de despachos) y que los datos fueran ficticios, para poder compartir la app sin exponer datos reales.
+- Pedí darle la identidad visual de Avenix (logo, colores y tipografía), porque quería que se viera como un producto propio.
+- Al publicar, Streamlit no me dejaba usar el repositorio porque estaba en otra cuenta de GitHub. Lo resolví haciendo un fork en la cuenta que usa Streamlit y sincronizándolo cada vez que cambio el código.
+- La IA (Gemini) fallaba a veces con error 503 por alta demanda de Google. Decidí que la app reintentara, usara un modelo de respaldo y, si igual falla, mostrara el modo básico en vez de romperse.
+- Probé yo misma los filtros, los tres modos de IA y los casos límite (filtros vacíos, pregunta vacía) antes de entregar.
 
 ## 4. Qué verifiqué
 - Que las cifras de los indicadores coinciden con el CSV (revisé un transportista a mano).
@@ -35,9 +40,13 @@
 - Que los tres modos de IA funcionan y que, si la IA falla o no hay clave, la app cae al modo básico.
 - Que el prompt enviado no incluye identificadores de despachos ni datos personales.
 - Que la API key no está en el código (se lee de `st.secrets` o variables de entorno).
+- Que la IA real (Gemini) responde en la app publicada: el resumen ejecutivo salió con datos coherentes con los gráficos (25 de 90 atrasados, LogiCentro con 56 % de atrasos, «Falla del vehículo» como motivo principal).
 
 ## 5. Qué aprendí
-_[2 o 3 líneas con tus palabras: qué fue lo más difícil, qué harías distinto, qué límites tiene la IA.]_
+- Lo más difícil no fue programar la app sino publicarla: permisos entre cuentas de GitHub, secretos y una API externa que a veces falla. Aprendí que una app que depende de un servicio externo necesita un plan B.
+- La IA ayuda mucho a avanzar rápido, pero hay que revisar sus resultados: cada cifra del resumen la contrasté con los gráficos.
+- Aprendí a no pegar claves en el código ni en chats: la clave va en `st.secrets`, y si se expone hay que cambiarla.
+- Lo haría distinto: empezaría antes por la publicación y dejaría mejor documentadas las decisiones que tomé a mano.
 
 ## Límites
 Los datos son simulados: las conclusiones no aplican a una empresa real. La IA puede equivocarse y toda respuesta debe contrastarse con los gráficos.

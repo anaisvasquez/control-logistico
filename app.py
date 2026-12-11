@@ -235,7 +235,13 @@ def llamar_ia(prompt: str, proveedor: str) -> str:
                 ultimo_error = f"Gemini ({modelo}) no respondió a tiempo"
                 break  # pasa al siguiente modelo
             if r.ok:
-                return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                partes = r.json()["candidates"][0]["content"]["parts"]
+                # Gemini puede repartir la respuesta en varias partes: se unen todas.
+                texto = "".join(p.get("text", "") for p in partes if not p.get("thought")).strip()
+                if texto:
+                    return texto
+                ultimo_error = f"Gemini ({modelo}) devolvió una respuesta vacía"
+                break
             try:
                 detalle = r.json().get("error", {}).get("message", "")
             except ValueError:
