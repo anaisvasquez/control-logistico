@@ -43,7 +43,8 @@ st.markdown(
         padding: 14px 18px; box-shadow: 0 4px 16px rgba(20, 35, 63, 0.05);
     }
     [data-testid="stMetricLabel"] p { color: #4a566e; font-weight: 600; }
-    [data-testid="stMetricValue"] { color: #1f3e6d; font-weight: 800; }
+    [data-testid="stMetricValue"] { color: #1f3e6d; font-weight: 800; font-size: 1.9rem; }
+    [data-testid="stMetricValue"] > div { overflow: visible; text-overflow: clip; white-space: nowrap; }
     .stButton button, .stDownloadButton button {
         background: #1f3e6d; color: #fff; border: 0; border-radius: 12px; font-weight: 700; padding: .6rem 1.2rem;
     }
